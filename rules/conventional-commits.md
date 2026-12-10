@@ -1,6 +1,6 @@
 ---
-name: conventional-commits
-description: Writes clear, consistent Git commit messages that follow the Conventional Commits specification. Use when writing or improving commit messages.
+trigger: model_decision
+description: Conventional Commits guidelines when writing, suggesting, or reviewing Git commit messages.
 ---
 
 # Conventional Commits

@@ -1,6 +1,7 @@
 ---
-name: python-docstrings
-description: Writes and updates concise Google-style docstrings in Python code. Use when documenting or improving docstrings.
+trigger: glob
+globs: "**/*.py"
+description: Google-style docstring guidelines when writing or updating Python code.
 ---
 
 # Python Docstrings
