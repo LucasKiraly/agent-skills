@@ -6,6 +6,8 @@ REPO_NAME="agent-toolkit"
 REPO_BRANCH="main"
 
 AGENT=""
+AGENT_IDS=("antigravity" "copilot")
+AGENT_LABELS=("Antigravity" "GitHub Copilot")
 SOURCE_DIR=""
 TMP_DIR=""
 CURSOR_HIDDEN=0
@@ -22,7 +24,7 @@ FM_GLOBS=""
 FM_DESCRIPTION=""
 
 usage() {
-  echo "Usage: install.sh --agent <antigravity|copilot>" >&2
+  echo "Usage: install.sh" >&2
 }
 
 cleanup() {
@@ -42,58 +44,11 @@ cleanup() {
 trap cleanup EXIT INT TERM
 
 parse_args() {
-  if [ "$#" -eq 0 ]; then
-    echo "Error: --agent is required." >&2
+  if [ "$#" -gt 0 ]; then
+    echo "Error: Unknown argument: $1" >&2
     usage
     exit 1
   fi
-
-  while [ "$#" -gt 0 ]; do
-    case "$1" in
-      --agent)
-        if [ -n "$AGENT" ]; then
-          echo "Error: --agent can only be specified once." >&2
-          usage
-          exit 1
-        fi
-        if [ "$#" -lt 2 ] || [ -z "${2:-}" ]; then
-          echo "Error: --agent requires a value." >&2
-          usage
-          exit 1
-        fi
-        AGENT="$2"
-        shift 2
-        ;;
-      --agent=*)
-        if [ -n "$AGENT" ]; then
-          echo "Error: --agent can only be specified once." >&2
-          usage
-          exit 1
-        fi
-        AGENT="${1#--agent=}"
-        if [ -z "$AGENT" ]; then
-          echo "Error: --agent requires a value." >&2
-          usage
-          exit 1
-        fi
-        shift
-        ;;
-      *)
-        echo "Error: Unknown argument: $1" >&2
-        usage
-        exit 1
-        ;;
-    esac
-  done
-
-  case "$AGENT" in
-    antigravity|copilot) ;;
-    *)
-      echo "Error: Invalid agent '$AGENT'. Must be 'antigravity' or 'copilot'." >&2
-      usage
-      exit 1
-      ;;
-  esac
 }
 
 resolve_source_dir() {
@@ -316,17 +271,146 @@ truncate_line() {
   fi
 }
 
-render_menu() {
-  local cursor="$1"
-  local status_msg="$2"
-  local prev_lines="$3"
+ensure_tty() {
+  if [ ! -r /dev/tty ] || [ ! -w /dev/tty ] || ! stty -g < /dev/tty >/dev/null 2>&1; then
+    echo "Error: Interactive terminal required." >&2
+    exit 1
+  fi
+}
 
+get_max_line_len() {
   local cols
   cols="$(tput cols < /dev/tty 2>/dev/null || echo 80)"
   if [ -z "$cols" ] || [ "$cols" -lt 20 ]; then
     cols=80
   fi
-  local max_len=$((cols - 2))
+  printf '%d' "$((cols - 2))"
+}
+
+get_esc_timeout() {
+  if [ "${BASH_VERSINFO[0]}" -lt 4 ]; then
+    printf '1'
+  else
+    printf '0.05'
+  fi
+}
+
+begin_tty_menu() {
+  ensure_tty
+  STTY_SAVED="$(stty -g < /dev/tty)"
+  stty -echo < /dev/tty
+  printf '\033[?25l' > /dev/tty
+  CURSOR_HIDDEN=1
+}
+
+end_tty_menu() {
+  if [ "$CURSOR_HIDDEN" -eq 1 ]; then
+    printf '\033[?25h' > /dev/tty
+    CURSOR_HIDDEN=0
+  fi
+  if [ -n "$STTY_SAVED" ]; then
+    stty "$STTY_SAVED" < /dev/tty
+    STTY_SAVED=""
+  fi
+}
+
+render_agent_menu() {
+  local cursor="$1"
+  local prev_lines="$2"
+
+  local max_len
+  max_len="$(get_max_line_len)"
+
+  local lines=()
+  lines+=("$(truncate_line "Select target agent:" "$max_len")")
+  lines+=("$(truncate_line "  (↑/↓ or j/k move, Enter confirm, q cancel)" "$max_len")")
+
+  local total="${#AGENT_IDS[@]}"
+  local i=0
+  while [ "$i" -lt "$total" ]; do
+    local pointer=" "
+    if [ "$i" -eq "$cursor" ]; then
+      pointer=">"
+    fi
+    local row="  ${pointer} ${AGENT_LABELS[$i]} (${AGENT_IDS[$i]})"
+    lines+=("$(truncate_line "$row" "$max_len")")
+    i=$((i + 1))
+  done
+
+  if [ "$prev_lines" -gt 0 ]; then
+    printf '\033[%dA' "$prev_lines" > /dev/tty
+  fi
+
+  local line
+  for line in "${lines[@]}"; do
+    printf '\033[2K%s\n' "$line" > /dev/tty
+  done
+
+  RENDERED_LINES="${#lines[@]}"
+}
+
+select_agent() {
+  begin_tty_menu
+
+  local esc_timeout
+  esc_timeout="$(get_esc_timeout)"
+
+  local total="${#AGENT_IDS[@]}"
+  local cursor=0
+  RENDERED_LINES=0
+
+  render_agent_menu "$cursor" "$RENDERED_LINES"
+
+  local key seq1 seq2
+  while true; do
+    key=""
+    IFS= read -rsn1 key < /dev/tty || true
+
+    if [ "$key" = $'\x1b' ]; then
+      seq1=""
+      seq2=""
+      IFS= read -rsn1 -t "$esc_timeout" seq1 < /dev/tty || true
+      IFS= read -rsn1 -t "$esc_timeout" seq2 < /dev/tty || true
+      if [ "$seq1" = "[" ] || [ "$seq1" = "O" ]; then
+        case "$seq2" in
+          A)
+            cursor=$(( (cursor - 1 + total) % total ))
+            ;;
+          B)
+            cursor=$(( (cursor + 1) % total ))
+            ;;
+        esac
+      fi
+    elif [ "$key" = "k" ] || [ "$key" = "K" ]; then
+      cursor=$(( (cursor - 1 + total) % total ))
+    elif [ "$key" = "j" ] || [ "$key" = "J" ]; then
+      cursor=$(( (cursor + 1) % total ))
+    elif [ "$key" = "q" ] || [ "$key" = "Q" ]; then
+      end_tty_menu
+      echo "Installation cancelled."
+      exit 0
+    elif [ "$key" = "" ]; then
+      AGENT="${AGENT_IDS[$cursor]}"
+      break
+    fi
+
+    render_agent_menu "$cursor" "$RENDERED_LINES"
+  done
+
+  if [ "$RENDERED_LINES" -gt 0 ]; then
+    printf '\033[%dA\033[J' "$RENDERED_LINES" > /dev/tty
+  fi
+
+  end_tty_menu
+}
+
+render_menu() {
+  local cursor="$1"
+  local status_msg="$2"
+  local prev_lines="$3"
+
+  local max_len
+  max_len="$(get_max_line_len)"
 
   local lines=()
   lines+=("$(truncate_line "Select items to install for ${AGENT}:" "$max_len")")
@@ -410,20 +494,10 @@ render_menu() {
 }
 
 run_menu() {
-  if [ ! -r /dev/tty ] || [ ! -w /dev/tty ] || ! stty -g < /dev/tty >/dev/null 2>&1; then
-    echo "Error: Interactive terminal required." >&2
-    exit 1
-  fi
+  begin_tty_menu
 
-  local esc_timeout="0.05"
-  if [ "${BASH_VERSINFO[0]}" -lt 4 ]; then
-    esc_timeout="1"
-  fi
-
-  STTY_SAVED="$(stty -g < /dev/tty)"
-  stty -echo < /dev/tty
-  printf '\033[?25l' > /dev/tty
-  CURSOR_HIDDEN=1
+  local esc_timeout
+  esc_timeout="$(get_esc_timeout)"
 
   local total="${#ITEM_NAMES[@]}"
   local cursor=0
@@ -483,10 +557,7 @@ run_menu() {
         i=$((i + 1))
       done
     elif [ "$key" = "q" ] || [ "$key" = "Q" ]; then
-      printf '\033[?25h' > /dev/tty
-      CURSOR_HIDDEN=0
-      stty "$STTY_SAVED" < /dev/tty
-      STTY_SAVED=""
+      end_tty_menu
       echo "Installation cancelled."
       exit 0
     elif [ "$key" = "" ]; then
@@ -508,10 +579,7 @@ run_menu() {
     render_menu "$cursor" "$status_msg" "$RENDERED_LINES"
   done
 
-  printf '\033[?25h' > /dev/tty
-  CURSOR_HIDDEN=0
-  stty "$STTY_SAVED" < /dev/tty
-  STTY_SAVED=""
+  end_tty_menu
 }
 
 install_rule_antigravity() {
@@ -595,6 +663,7 @@ install_selected() {
 
 main() {
   parse_args "$@"
+  select_agent
   resolve_source_dir
   discover_items
   run_menu
