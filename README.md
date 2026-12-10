@@ -14,25 +14,17 @@ agent-toolkit/
 
 ## Usage
 
-Run the interactive installer inside your target project directory, specifying `--agent` (`antigravity` or `copilot`). No extra dependencies are required.
+Run the interactive installer inside your target project directory:
 
 ```bash
-# Antigravity
-curl -fsSL https://raw.githubusercontent.com/LucasKiraly/agent-toolkit/main/install.sh | bash -s -- --agent antigravity
-
-# GitHub Copilot
-curl -fsSL https://raw.githubusercontent.com/LucasKiraly/agent-toolkit/main/install.sh | bash -s -- --agent copilot
+curl -fsSL https://raw.githubusercontent.com/LucasKiraly/agent-toolkit/main/install.sh | bash
 ```
 
-Or from a local clone:
+The installer prompts you to pick the target agent and choose which rules and skills to install, formatting them for the selected agent.
 
-```bash
-/path/to/agent-toolkit/install.sh --agent <antigravity|copilot>
-```
-
-The installer always opens an interactive selector so you can choose which rules and skills to install, and formats them for the target agent:
+## Supported Agents
 
 | Agent | Rules | Skills |
 | :--- | :--- | :--- |
-| `antigravity` | `.agents/rules/<name>.md` | `.agents/skills/<name>/` |
-| `copilot` | `.github/instructions/<name>.instructions.md` | `.github/skills/<name>/` |
+| Antigravity | `.agents/rules/<name>.md` | `.agents/skills/<name>/` |
+| GitHub Copilot | `.github/instructions/<name>.instructions.md` | `.github/skills/<name>/` |
