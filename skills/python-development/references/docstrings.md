@@ -101,11 +101,9 @@ class OrderStatus(Enum):
 
 ## Functions
 
-This section covers functions and methods.
+This section covers functions and methods. A function docstring has a summary, followed by the sections below that apply to it.
 
 Test functions and trivial private helpers need no docstring.
-
-A function docstring has a summary, followed by the sections below that apply to it.
 
 ```python
 def charge_order(order: Order, gateway: PaymentGateway) -> None:

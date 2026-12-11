@@ -2,9 +2,7 @@
 
 Logging is configured declaratively through `logging.config.dictConfig` from a dedicated configuration module.
 
-Events propagate to the root logger, which centralizes handlers and formatting.
-
-Named loggers identify the origin and, when needed, adjust log levels.
+Events propagate to the root logger, which centralizes handlers and formatting, while named loggers identify the origin and adjust log levels when needed.
 
 ## Configuration
 

@@ -1,19 +1,24 @@
 # Testing
 
-Unit tests use `pytest` and stay concise, deterministic, and easy to read.
-
-Tests cover only meaningful behavior owned by the codebase.
+Unit tests use `pytest` to verify meaningful behavior owned by the codebase, staying concise, deterministic, and easy to read.
 
 ## What to test
 
-- Tests focus on business rules, branching logic, transformations, edge cases, and error paths.
-- Third-party packages, frameworks, and standard library behavior are not tested.
-- Trivial pass-through functions, simple getters, and generated constructors without custom logic need no tests.
+- Tests focus on reusable production logic: business rules, branching, data transformations, leakage prevention, edge cases, and error paths.
+- Bug fixes start with a test that reproduces the failure before changing the code.
+- Exploratory work, notebooks, plots, one-off scripts, and statistical model metrics do not need unit tests.
+- Third-party packages, frameworks, standard library behavior, and trivial pass-through code are not tested.
 
 ```python
 def test_calculate_total_applies_bulk_discount_at_threshold() -> None:
     assert calculate_total(10_000) == 9_000
 ```
+
+## Test-first workflow
+
+When code warrants unit tests, tests are written before the implementation so they verify the intended contract rather than mirroring code that already exists.
+
+A failing test captures the expected behavior or edge case first, the minimal implementation makes it pass, and refactoring keeps the suite green.
 
 ## Structure and naming
 

@@ -1,10 +1,6 @@
 # Code Style
 
-Code is clear, concise, and easy to follow.
-
-Idioms target Python 3.15 unless `pyproject.toml` declares an older version.
-
-Mechanical rules enforced by linters and type checkers are omitted here.
+Code is clear, concise, and easy to follow, targeting Python 3.15 unless `pyproject.toml` declares an older version. Mechanical rules enforced by linters and type checkers are omitted here.
 
 ## Naming
 

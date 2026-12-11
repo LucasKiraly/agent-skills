@@ -6,11 +6,7 @@ Grouping code by domain keeps related models, business logic, endpoints, and err
 
 ## Directory layout
 
-Application code lives in a top-level package (`<package>/`), with shared infrastructure at the package root. Distributable libraries can place the package under `src/<package>/` instead.
-
-Each domain is a subpackage containing only the modules it needs.
-
-Tests live under `tests/` and mirror the domain layout.
+Application code lives in a top-level package (`<package>/`), with shared infrastructure at the package root, domain subpackages containing only the modules they need, and `tests/` mirroring the domain layout. Distributable libraries can place the package under `src/<package>/` instead.
 
 ```text
 shop/

@@ -5,13 +5,9 @@ description: Python development guidelines when writing, updating, or reviewing 
 
 # Python Development
 
-Python code is clear, modular, well-typed, and verified with automated checks.
-
-Code, docstrings, comments, and messages are written in English.
+Python code is clear, modular, well-typed, and verified with automated checks. Code, docstrings, comments, and messages are written in English, targeting Python 3.15 unless `pyproject.toml` declares an older version.
 
 Existing repository conventions take precedence unless the user asks to refactor toward these guidelines.
-
-Code targets Python 3.15 unless `pyproject.toml` declares an older version.
 
 ## Workflow
 
@@ -29,9 +25,7 @@ Code targets Python 3.15 unless `pyproject.toml` declares an older version.
 
 3. **Implement and test**
 
-   Write clear, typed code and keep docstrings up to date.
-
-   Add or update unit tests only for meaningful project behavior, skipping trivial code and third-party behavior.
+   When a change warrants unit tests, write the failing test first from the expected behavior before implementing the code. Write clear, typed code and keep docstrings up to date, skipping unit tests for exploratory work, trivial code, and third-party behavior.
 
 4. **Verify**
 
@@ -41,8 +35,6 @@ Code targets Python 3.15 unless `pyproject.toml` declares an older version.
    bash <skill-dir>/scripts/verify.sh <paths...>
    ```
 
-   Fix root causes and re-run until all available checks pass.
-
-   Avoid inline suppressions unless justified.
+   Fix root causes and re-run until all available checks pass, avoiding inline suppressions unless justified.
 
    If `verify.sh` reports missing tools, inform the user and offer to install them using the suggested command. Do not install packages or modify `pyproject.toml` without user confirmation.
