@@ -1,8 +1,6 @@
 # Branching
 
-Branching follows a simple trunk-based workflow (GitHub Flow), keeping `main` always clean and deployable.
-
-Long-lived intermediate branches such as `develop` or `release` are avoided.
+Branching follows a simple trunk-based workflow that keeps `main` clean and deployable, avoiding long-lived intermediate branches such as `develop` or `release`.
 
 ## Branch lifecycle
 
@@ -13,39 +11,22 @@ Long-lived intermediate branches such as `develop` or `release` are avoided.
 
 ## Naming
 
-Branch names are lowercase kebab-case with a short type prefix matching the nature of the change.
-
-```text
-<type>/<short-description>
-```
-
-```text
-feat/coupon-codes
-```
-
-```text
-fix/missing-gateway-token
-```
-
-```text
-refactor/checkout-gateway
-```
-
-```text
-docs/readme-usage
-```
+Branch names follow `<type>/<short-description>` in lowercase kebab-case.
 
 - The prefix comes from the same types used in commit messages.
 - The description is concise and specific enough to identify the work without opening the diff.
 
+```text
+feat/coupon-codes
+fix/missing-gateway-token
+refactor/checkout-gateway
+docs/readme-usage
+```
+
 ## Working with `main`
 
-In shared repositories, changes are made on a short-lived branch rather than committed directly to `main`.
-
-When the workspace is on `main` with pending changes, creating a dedicated branch is suggested unless the user prefers committing directly to `main`.
+In shared repositories, changes live on short-lived branches rather than going directly to `main`. When pending changes sit on `main`, a dedicated branch is suggested unless the user prefers committing directly.
 
 ## Keeping branches updated
 
-Short-lived branches stay close to `main` to minimize merge conflicts.
-
-Rebasing or rewriting commits on a branch that has already been pushed requires explicit user confirmation.
+Short-lived branches stay close to `main` to minimize merge conflicts. Rebasing or rewriting commits on a branch that has already been pushed requires explicit user confirmation.

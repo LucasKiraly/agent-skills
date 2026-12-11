@@ -8,28 +8,18 @@ Scopes and wording match the conventions already used in the repository's histor
 
 ## Subject line
 
-The subject line has a type, an optional scope, and a description. The scope is omitted when the change is global or no meaningful scope applies.
-
-```text
-<type>(<scope>): <description>
-```
-
-```text
-feat(checkout): support coupon codes
-```
-
-```text
-fix(payments): handle missing gateway token
-```
-
-```text
-chore: update pre-commit hooks
-```
+The subject line follows `<type>(<scope>): <description>`. The scope is omitted when the change is global or no meaningful scope applies.
 
 - The subject is at most 72 characters and has no trailing period.
 - The description is lowercase and in the imperative mood (`add retry`, not `adds retry`).
 - The description is specific enough to tell what changed without opening the diff (`handle missing gateway token`, not `fix bug`).
 - The scope is lowercase kebab-case (`data-loader`, `ci`).
+
+```text
+feat(checkout): support coupon codes
+fix(payments): handle missing gateway token
+chore: update pre-commit hooks
+```
 
 ## Types
 
