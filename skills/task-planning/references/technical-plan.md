@@ -4,7 +4,7 @@ An implementation plan is a single self-contained document designed for user val
 
 ## Structure
 
-One plan file (`plan.md`, or `plan-<slug>.md` when separating independent plans) covers the full scope of the work.
+The plan is saved to `plan-<slug>.md` (for example, `plan-geodesic-distance.md`) covering the full scope of the work.
 
 - **Goal**: A short, natural paragraph stating what will be built, the chosen approach, and any non-obvious out-of-scope boundaries.
 - **Steps**: An ordered `- [ ]` checklist covering one function or responsibility per item, updated to `- [x]` as each step completes.

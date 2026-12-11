@@ -26,4 +26,4 @@ Each plan is grounded in the existing codebase and shaped through a short design
 
 4. **Write and validate the implementation plan**
 
-   Write a single self-contained plan with clear steps and expected behaviors, then present it for user validation. Never start code implementation without explicit user confirmation.
+   Save a single self-contained plan with clear steps and expected behaviors to a Markdown file in the workspace, then present it for user validation. Never start code implementation without explicit user confirmation.
