@@ -1,30 +1,49 @@
-# agent-toolkit
+# agent-skills
 
-A collection of reusable AI agent rules and skills for coding, documentation, and software development workflows.
+A collection of reusable AI agent skills for coding, documentation, and software development workflows.
+
+## Skills
+
+| Skill | Description |
+| :--- | :--- |
+| [git-workflow](skills/git-workflow/SKILL.md) | Git workflow guidelines when managing branches, creating commits, or pushing changes. |
+| [python-development](skills/python-development/SKILL.md) | Python development guidelines when writing, updating, or reviewing Python code. |
+| [task-refinement](skills/task-refinement/SKILL.md) | Task refinement guidelines when clarifying requirements, drafting issue cards, or writing implementation plans. |
 
 ## Structure
 
 ```text
-agent-toolkit/
-├── rules/
-│   ├── conventional-commits.md
-│   └── python-docstrings.md
-└── install.sh
+agent-skills/
+└── skills/
+    ├── git-workflow/
+    │   ├── SKILL.md
+    │   └── references/
+    │       ├── branching.md
+    │       └── conventional-commits.md
+    ├── python-development/
+    │   ├── SKILL.md
+    │   ├── references/
+    │   │   ├── docstrings.md
+    │   │   ├── logging.md
+    │   │   ├── project-structure.md
+    │   │   ├── style.md
+    │   │   └── testing.md
+    │   └── scripts/
+    │       └── verify.sh
+    └── task-refinement/
+        ├── SKILL.md
+        ├── references/
+        │   ├── interview.md
+        │   ├── task-breakdown.md
+        │   └── technical-plan.md
+        └── scripts/
+            └── read_catalog.py
 ```
 
 ## Usage
 
-Run the interactive installer inside your target project directory:
+Install the skills using the [Skills CLI](https://github.com/vercel-labs/skills):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/LucasKiraly/agent-toolkit/main/install.sh | bash
+npx skills add LucasKiraly/agent-skills
 ```
-
-The installer prompts you to pick the target agent and choose which rules and skills to install, formatting them for the selected agent.
-
-## Supported Agents
-
-| Agent | Rules | Skills |
-| :--- | :--- | :--- |
-| Antigravity | `.agents/rules/<name>.md` | `.agents/skills/<name>/` |
-| GitHub Copilot | `.github/instructions/<name>.instructions.md` | `.github/skills/<name>/` |
