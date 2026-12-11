@@ -1,8 +1,3 @@
----
-trigger: model_decision
-description: Conventional Commits guidelines when writing, suggesting, or reviewing Git commit messages.
----
-
 # Conventional Commits
 
 Commit messages follow the Conventional Commits specification and are clear and consistent.
