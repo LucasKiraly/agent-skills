@@ -24,6 +24,7 @@ A failing test captures the expected behavior or edge case first, the minimal im
 
 - Tests are plain functions rather than `Test*` classes unless grouping shared setup.
 - Names follow `test_<behavior>_<scenario>` so failures explain what broke.
+- Test modules and functions omit docstrings that repeat their name, adding one only when extra context is needed.
 - Each test separates arrange, act, and assert clearly and verifies one behavior.
 
 ```python
