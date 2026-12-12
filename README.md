@@ -10,33 +10,6 @@ A collection of reusable AI agent skills for coding, documentation, and software
 | [python-development](skills/python-development/SKILL.md) | Python development guidelines when writing, updating, or reviewing Python code. |
 | [task-planning](skills/task-planning/SKILL.md) | Scopes work through a design interview and writes self-contained implementation plans before coding. |
 
-## Structure
-
-```text
-agent-skills/
-└── skills/
-    ├── git-workflow/
-    │   ├── SKILL.md
-    │   └── references/
-    │       ├── branching.md
-    │       └── conventional-commits.md
-    ├── python-development/
-    │   ├── SKILL.md
-    │   ├── references/
-    │   │   ├── docstrings.md
-    │   │   ├── logging.md
-    │   │   ├── project-structure.md
-    │   │   ├── style.md
-    │   │   └── testing.md
-    │   └── scripts/
-    │       └── verify.sh
-    └── task-planning/
-        ├── SKILL.md
-        └── references/
-            ├── interview.md
-            └── technical-plan.md
-```
-
 ## Usage
 
 Install the skills using the [Skills CLI](https://github.com/vercel-labs/skills):
