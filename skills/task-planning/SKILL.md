@@ -1,29 +1,22 @@
 ---
 name: task-planning
-description: Planning guidelines when scoping work, aligning on an approach, or writing implementation plans before coding.
+description: Scopes work through a design interview and writes self-contained implementation plans before coding. Use when clarifying requirements, aligning on a technical approach, or drafting an implementation plan.
 ---
 
 # Task Planning
 
-Implementation plans are clear, atomic, and written in English before coding begins.
-
-Each plan is grounded in the existing codebase and shaped through a short design interview, focusing only on decisions the repository cannot answer.
+Write implementation plans in English.
 
 ## Workflow
 
-1. **Understand the request and inspect context**
+1. **Inspect context**
 
-   Read the incoming request and any linked context. Inspect the codebase first in existing repositories, or define stack and project structure during the design interview for greenfield projects, following installed stack skills when available.
+   Read the request and linked context. In existing repositories, inspect the codebase first so questions cover only decisions the repository cannot answer. In greenfield projects, settle the stack and project structure early, deferring language conventions to installed stack skills.
 
-2. **Consult references as needed**
+2. **Run the design interview**
 
-   - [Design interview](references/interview.md): Clarifying requirements and resolving open design decisions.
-   - [Technical plan](references/technical-plan.md): Structuring the implementation plan.
+   When requirements or design decisions remain unclear, follow [references/interview.md](references/interview.md) until aligned.
 
-3. **Run the design interview**
+3. **Write and validate the plan**
 
-   Ask focused questions to settle each open decision, offering a concrete recommendation whenever a clear default exists. Keep going until scope, approach, inputs and outputs, and edge cases are clear.
-
-4. **Write and validate the implementation plan**
-
-   Save a single self-contained plan with clear steps and expected behaviors to a Markdown file in the workspace, then present it for user validation. Never start code implementation without explicit user confirmation.
+   Once aligned, follow [references/technical-plan.md](references/technical-plan.md) to save the plan in the workspace, then present it and **wait for explicit confirmation** before starting code implementation.

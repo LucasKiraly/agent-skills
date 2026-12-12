@@ -1,23 +1,14 @@
 # Technical Plan
 
-An implementation plan is a single self-contained document designed for user validation and hand-off to a smaller execution agent. It describes intent, ordered steps, and expected behavior in natural, human-readable language rather than embedded code or tool-specific commands.
+Write a single self-contained plan saved to `plan-<slug>.md` (for example, `plan-geodesic-distance.md`) for user validation and hand-off to a smaller execution agent. Use plain, natural language describing deliverables and behavior without embedded code or tool-specific commands.
 
 ## Structure
 
-The plan is saved to `plan-<slug>.md` (for example, `plan-geodesic-distance.md`) covering the full scope of the work.
+- **Goal**: Short paragraph stating what will be built, the chosen approach, and out-of-scope boundaries only when they resolve genuine ambiguity or scope-creep risk.
+- **Steps**: Ordered `- [ ]` checklist with one function or responsibility per item. Include file paths only when needed to disambiguate existing modules.
+- **Expected behavior**: Observable outcomes, edge cases, and invariants that prove completion.
 
-- **Goal**: A short, natural paragraph stating what will be built, the chosen approach, and any non-obvious out-of-scope boundaries.
-- **Steps**: An ordered `- [ ]` checklist covering one function or responsibility per item, updated to `- [x]` as each step completes.
-- **Expected behavior**: Observable outcomes, edge cases, and invariants that prove the work is complete, kept independent of language-specific tools.
-
-## Writing guidelines
-
-- Steps and expected behaviors are direct, plain sentences without redundant bold prefixes.
-- Steps focus on deliverables and behavior rather than tooling commands.
-- File paths appear only when needed to disambiguate existing modules in the repository.
-- Out-of-scope items appear only when they resolve genuine ambiguity or scope-creep risk.
-
-## Example
+Write steps and expected behaviors as direct, plain sentences without redundant bold prefixes.
 
 ```markdown
 # Plan: Geodesic distance calculation
@@ -35,7 +26,7 @@ Calculate the distance in kilometers between two geographic coordinates using th
 ## Expected behavior
 
 - Equal origin and destination coordinates return `0.0`.
-- Real coordinate pairs return the expected distance in kilometers.
+- Known coordinate pairs match the expected Haversine distance within floating-point tolerance.
 - Opposite points on Earth return half of Earth's circumference.
 - Latitude outside `[-90, 90]` or longitude outside `[-180, 180]` raises the invalid coordinate error.
 - `NaN` or infinite values raise the invalid coordinate error.

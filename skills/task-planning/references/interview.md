@@ -1,26 +1,18 @@
 # Design Interview
 
-A design interview aligns on what needs to be built and how to build it before writing an implementation plan.
-
-Every open decision is surfaced explicitly so assumptions never hide inside the code.
-
-## Preparation
-
-- Codebase exploration comes before the first question in existing projects.
-- Questions skip facts that can be verified directly from code, schemas, tests, or configuration.
-- Greenfield projects settle the stack early, leaving language conventions to installed stack skills.
-- Foundational decisions come before implementation details.
+Build a shared understanding of what needs to be built while surfacing open decisions, hidden assumptions, and blind spots.
 
 ## Questioning style
 
-- Each turn covers one decision or a small set of closely related ones.
-- Every question offers a concrete recommendation and a brief trade-off when a clear default exists.
-- Concrete options and observable consequences replace vague, open-ended prompts.
-- Follow-up questions resolve any new branches opened by an answer.
+- Resolve foundational decisions before implementation details, walking down each branch of the design tree as answers open new dependencies.
+- Ask one decision (or a small cluster of closely related ones) per turn.
+- Offer concrete options with brief trade-offs and a clear recommendation instead of vague, open-ended prompts.
+- Probe unmentioned angles and blind spots when requirements are underspecified.
+- Clarify anything unclear about the problem or expected outcome instead of guessing.
 
-## Areas to verify
+## Areas to explore
 
-- **Scope**: What is included now and what is explicitly deferred.
-- **Approach**: Which technical or modeling strategy fits best when multiple paths exist.
+- **Scope**: What is included now, what is explicitly deferred, and what adjacent needs might matter.
+- **Approach**: Competing technical or modeling strategies and their trade-offs.
 - **Inputs and outputs**: Data shapes, interfaces, and compatibility with existing code or data.
-- **Edge cases and failures**: How invalid inputs, missing data, or external failures should behave.
+- **Edge cases and failures**: Invalid inputs, missing data, partial failures, and recovery behavior.
