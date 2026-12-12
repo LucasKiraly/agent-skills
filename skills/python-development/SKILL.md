@@ -1,40 +1,36 @@
 ---
 name: python-development
-description: Python development guidelines when writing, updating, or reviewing Python code.
+description: Guides Python project structure, code style, docstrings, logging, TDD, and automated verification. Use when writing, refactoring, testing, or reviewing Python code.
 ---
 
 # Python Development
 
-Python code is clear, modular, well-typed, and verified with automated checks. Code, docstrings, comments, and messages are written in English, targeting Python 3.15 unless `pyproject.toml` declares an older version.
-
-Existing repository conventions take precedence unless the user asks to refactor toward these guidelines.
+Follow established repository conventions unless the user asks to refactor toward these defaults. Write code, docstrings, comments, and messages in English, targeting Python 3.15 unless `pyproject.toml` declares an older version.
 
 ## Workflow
 
 1. **Inspect project context**
 
-   Read `pyproject.toml` and neighboring modules to understand the project's setup and conventions before editing.
+   Read `pyproject.toml` and neighboring modules to understand the project's setup, target Python version, and local conventions before editing.
 
-2. **Consult references as needed**
+2. **Test and implement**
 
-   - [Project structure](references/project-structure.md): Organizing projects, packages, and directories.
-   - [Code style](references/style.md): Writing or refactoring Python code.
-   - [Docstrings](references/docstrings.md): Writing or updating docstrings.
-   - [Logging](references/logging.md): Configuring logging and writing log statements.
-   - [Testing](references/testing.md): Writing or updating unit tests.
+   Follow the references relevant to the task:
 
-3. **Implement and test**
+   - Organizing projects, packages, or modules: [references/project-structure.md](references/project-structure.md)
+   - Writing or refactoring code: [references/style.md](references/style.md)
+   - Writing or updating docstrings: [references/docstrings.md](references/docstrings.md)
+   - Configuring logging or emitting logs: [references/logging.md](references/logging.md)
+   - Writing or updating unit tests: [references/testing.md](references/testing.md)
 
-   When a change warrants unit tests, write the failing test first from the expected behavior before implementing the code. Write clear, typed code and keep docstrings up to date, skipping unit tests for exploratory work, trivial code, and third-party behavior.
+   When a change warrants unit tests, follow red-green-refactor TDD: write the failing test first and verify it fails before writing production code.
 
-4. **Verify**
+3. **Verify**
 
-   Run [scripts/verify.sh](scripts/verify.sh) against the modified paths:
+   Run [scripts/verify.sh](scripts/verify.sh) against the modified paths, including matching test paths when tests exist (or omit paths to check the full repository):
 
    ```bash
    bash <skill-dir>/scripts/verify.sh <paths...>
    ```
 
-   Fix root causes and re-run until all available checks pass, avoiding inline suppressions unless justified.
-
-   If `verify.sh` reports missing tools, inform the user and offer to install them using the suggested command. Do not install packages or modify `pyproject.toml` without user confirmation.
+   Fix root causes and re-run until all available checks pass, avoiding inline suppressions unless justified. If `verify.sh` reports missing tools, inform the user and **wait for explicit confirmation** before installing packages or modifying `pyproject.toml`.

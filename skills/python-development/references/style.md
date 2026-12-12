@@ -1,32 +1,18 @@
 # Code Style
 
-Code is clear, concise, and easy to follow, targeting Python 3.15 unless `pyproject.toml` declares an older version. Mechanical rules enforced by linters and type checkers are omitted here.
-
 ## Naming
 
-Names express intent directly without requiring the reader to inspect the implementation.
-
-- Functions and methods start with a clear verb (`charge_order`, `find_order`).
-- Booleans read as predicates (`is_paid`, `has_discount`, `can_ship`, `should_retry`).
-- Module-level constants use `UPPER_SNAKE_CASE`.
-- Internal helpers and private attributes use a single leading underscore (`_build_payload`, `_client`).
-- Names use full words instead of cryptic abbreviations (`customer`, not `cust`).
-
-```python
-DEFAULT_TIMEOUT_SECONDS = 30
-
-def can_ship(order: Order, *, is_on_hold: bool) -> bool:
-    return order.status is OrderStatus.PAID and not is_on_hold
-```
+- Start functions and methods with a clear verb (`charge_order`, `find_order`).
+- Name booleans as predicates (`is_paid`, `has_discount`, `can_ship`, `should_retry`).
+- Use full words instead of cryptic abbreviations (`customer`, not `cust`).
 
 ## Functions and control flow
 
-Functions do one clear job and keep the main execution path flat.
-
-- Guard clauses and early returns keep nesting shallow.
-- Boolean flag parameters that switch between unrelated behaviors are avoided in favor of separate functions or an `Enum`.
-- Keyword-only parameters (`*`) separate optional settings and multiple arguments of the same type.
-- Functions return new collections instead of mutating caller-owned inputs.
+- Keep each function focused on a single responsibility.
+- Use guard clauses and early returns to keep nesting shallow.
+- Replace boolean flag parameters that switch unrelated behaviors with separate functions or an `Enum`.
+- Use keyword-only parameters (`*`) for optional settings and multiple arguments of the same type.
+- Return new collections instead of mutating caller-owned inputs.
 
 ```python
 def apply_discount(order: Order, *, percent: float) -> Order:
@@ -41,15 +27,13 @@ def apply_discount(order: Order, *, percent: float) -> Order:
 
 ## Typing
 
-Type annotations document contracts and catch mismatches before runtime.
-
-- Unions use `X | None` and generics use PEP 695 syntax (`def first[T](...)`, `type OrderId = str`).
-- Parameters accept abstract collection types (`Sequence`, `Mapping`, `Iterable`).
-- Return values use concrete types (`list`, `dict`, `tuple`).
-- Structured data uses dataclasses, `TypedDict`, or Pydantic models instead of untyped dicts.
-- Dependency boundaries are defined with `Protocol` so implementations stay decoupled.
-- Overridden methods are marked with `@override`.
-- `Any` is avoided in favor of `object`, generics, or a `Protocol`.
+- Use `X | None` for unions and PEP 695 syntax for generics and aliases (`def first[T](...)`, `type OrderId = str`).
+- Accept abstract collection types in parameters (`Sequence`, `Mapping`, `Iterable`).
+- Return concrete collection types (`list`, `dict`, `tuple`).
+- Model structured data with dataclasses, `TypedDict`, or Pydantic models instead of untyped dicts.
+- Define dependency boundaries with `Protocol`.
+- Mark overridden methods with `@override`.
+- Avoid `Any` in favor of `object`, generics, or a `Protocol`.
 
 ```python
 from collections.abc import Sequence
@@ -73,12 +57,10 @@ def summarize_orders(orders: Sequence[Order]) -> OrderSummary | None:
 
 ## Error handling
 
-Errors fail early with specific types and preserve the original cause.
-
-- Domain exceptions signal business rule failures, and built-in exceptions signal invalid inputs.
-- Translated exceptions preserve context with `raise ... from err`.
-- `try` blocks wrap only the operation that can raise.
-- Exceptions are never silently swallowed.
+- Raise domain exceptions for business rule failures and built-in exceptions for invalid inputs.
+- Preserve context when translating exceptions with `raise ... from err`.
+- Wrap only the operation that can raise in a `try` block.
+- Never swallow exceptions silently.
 
 ```python
 def charge_order(order: Order, gateway: PaymentGateway) -> None:
@@ -91,15 +73,20 @@ def charge_order(order: Order, gateway: PaymentGateway) -> None:
     order.mark_paid(response.transaction_id)
 ```
 
-## Module organization
+## Module organization and state
 
-Modules stay focused and separate pure domain logic from I/O.
-
-- Each module centers on a single responsibility.
-- Pure calculations and validations are kept separate from I/O so core logic stays easy to read and test.
-- Packages and modules with internal helpers define `__all__` to make their public surface explicit.
+- Keep each module focused on a single responsibility.
+- Separate pure domain logic from I/O (functional core, imperative shell).
+- Define `__all__` in packages and modules with internal helpers to make the public surface explicit.
+- Parse and validate configuration once at startup into an immutable typed object.
+- Pass clients and settings via explicit dependency injection instead of mutable module-level globals.
 
 ```python
+@dataclass(frozen=True, slots=True)
+class GatewaySettings:
+    token: str
+    timeout_seconds: float = 10.0
+
 def calculate_total(subtotal_cents: int) -> int:
     if subtotal_cents >= 10_000:
         return int(subtotal_cents * 0.9)
@@ -115,22 +102,4 @@ def checkout_order(
     total_cents = calculate_total(order.subtotal_cents)
     gateway.charge(order_id=order.id, amount_cents=total_cents)
     repository.mark_paid(order.id)
-```
-
-## Configuration and state
-
-Dependencies and settings flow explicitly rather than through mutable global state.
-
-- Configuration is parsed and validated once at startup into an immutable typed object.
-- Clients and settings are passed explicitly instead of stored in mutable module-level globals.
-
-```python
-@dataclass(frozen=True, slots=True)
-class GatewaySettings:
-    token: str
-    timeout_seconds: float = 10.0
-
-class HttpPaymentGateway:
-    def __init__(self, settings: GatewaySettings) -> None:
-        self._settings = settings
 ```

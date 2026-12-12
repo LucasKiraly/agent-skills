@@ -1,12 +1,10 @@
 # Project Structure
 
-Projects are organized by business domain rather than by technical layer, following the vertical-slice style popularized by Netflix Dispatch.
-
-Grouping code by domain keeps related models, business logic, endpoints, and errors together, making features easy to read, evolve, and remove.
+Organize projects by business domain using vertical-slice architecture (Netflix Dispatch style) rather than by technical layer.
 
 ## Directory layout
 
-Application code lives in a top-level package (`<package>/`), with shared infrastructure at the package root, domain subpackages containing only the modules they need, and `tests/` mirroring the domain layout. Distributable libraries can place the package under `src/<package>/` instead.
+Place application code in a top-level package (`<package>/`), with shared infrastructure at the root, domain subpackages containing only needed modules, and `tests/` mirroring the domain layout. For distributable libraries, use `src/<package>/` instead.
 
 ```text
 shop/
@@ -45,7 +43,7 @@ shop/
 
 ## Domain modules
 
-A domain contains only the modules it actually needs. Empty placeholder files are omitted.
+Include only the modules a domain needs. Omit empty placeholder files.
 
 - `models.py`: Data models, schemas, or ORM entities owned by the domain.
 - `service.py`: Domain business logic and orchestration functions.
@@ -56,8 +54,8 @@ A domain contains only the modules it actually needs. Empty placeholder files ar
 
 ## Boundaries and imports
 
-- Transport layers stay thin, delegating business logic to `service.py`.
-- Cross-domain calls use the target domain's public interface rather than private helpers or internal storage.
-- Shared modules at the package root stay small and genuinely cross-cutting.
-- Catch-all utility modules such as `utils.py` are avoided.
-- When a migration tool requires centralized model discovery, domain models are registered in a single root `models.py`.
+- Keep transport layers thin, delegating business logic to `service.py`.
+- Call across domains only through the target domain's public interface, never private helpers or internal storage.
+- Keep shared modules at the package root small and cross-cutting.
+- Avoid catch-all utility modules such as `utils.py`.
+- Register domain models in a single root `models.py` when a migration tool requires centralized discovery.

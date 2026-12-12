@@ -7,7 +7,7 @@ A collection of reusable AI agent skills for coding, documentation, and software
 | Skill | Description |
 | :--- | :--- |
 | [git-workflow](skills/git-workflow/SKILL.md) | Manages Git branches, atomic commits, and remote pushes with explicit confirmation gates. |
-| [python-development](skills/python-development/SKILL.md) | Python development guidelines when writing, updating, or reviewing Python code. |
+| [python-development](skills/python-development/SKILL.md) | Guides Python project structure, code style, docstrings, logging, TDD, and automated verification. |
 | [task-planning](skills/task-planning/SKILL.md) | Scopes work through a design interview and writes self-contained implementation plans before coding. |
 
 ## Usage
