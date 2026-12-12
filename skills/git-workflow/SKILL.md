@@ -1,35 +1,32 @@
 ---
 name: git-workflow
-description: Git workflow guidelines when managing branches, creating commits, or pushing changes.
+description: Manages Git branches, atomic commits, and remote pushes with explicit confirmation gates. Use when creating or naming branches, staging and committing changes, or pushing commits to a remote.
 ---
 
 # Git Workflow
 
-Git history is clean, atomic, and intentional. Each commit captures a single logical change, with branch names and commit messages written in English.
-
-Existing repository conventions take precedence over the defaults in this skill.
+Follow established repository conventions when they conflict with these defaults. Write branch names and commit messages in English.
 
 ## Workflow
 
 1. **Inspect workspace and history**
 
-   Inspect the workspace state, diffs, and recent commit history to understand all pending changes and local conventions. Verify that no sensitive files or unintended artifacts are included.
+   Inspect repository status, diffs, and recent commit history to understand pending changes and local conventions. Flag secrets or unintended artifacts before staging.
 
-2. **Consult references as needed**
+2. **Check target branch**
 
-   - [Branching](references/branching.md): Creating, naming, or managing branches.
-   - [Conventional Commits](references/conventional-commits.md): Writing or reviewing commit messages.
+   When managing branches or when pending changes sit on `main`, follow [references/branching.md](references/branching.md).
 
 3. **Plan atomic commits**
 
-   Group changes so each commit represents one logical change and leaves the repository in a coherent state. Split unrelated concerns into separate commits, using partial staging by hunks when a single file mixes unrelated edits.
+   When preparing commits, follow [references/conventional-commits.md](references/conventional-commits.md).
 
-   Present the proposed commits with their target branch, scope of changes, and messages, then wait for user confirmation before committing.
+   Group pending changes into atomic commits, using non-interactive hunk staging when a file mixes unrelated edits. Present the commit plan (target branch, paths/scope, and messages) and **wait for explicit confirmation** before staging or committing.
 
-4. **Stage and commit**
+4. **Stage, verify, and commit**
 
-   Stage only the explicit paths or hunks for each planned commit instead of staging the entire workspace at once. Commit without bypassing repository hooks unless explicitly requested.
+   For each approved commit, stage only its explicit paths or hunks, verify the staged diff against the plan, and commit without bypassing hooks (`--no-verify`). On hook failure, fix the root cause and retry rather than amending. Verify working tree status afterward.
 
-5. **Push with authorization**
+5. **Push with explicit authorization**
 
-   Never push automatically after committing. State the commits to be pushed along with the target remote and branch, and wait for explicit user confirmation before pushing. Never rewrite published history or force-push unless explicitly requested.
+   Never push automatically. Present the commits to be pushed, target remote, and branch, and **wait for explicit confirmation**. Never force-push or rewrite published history unless explicitly requested.
