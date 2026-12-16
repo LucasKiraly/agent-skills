@@ -5,7 +5,7 @@ description: Performs a critical, read-only code review of uncommitted changes, 
 
 # Code Review
 
-Review code strictly in read-only mode. Never edit files during a review without explicit confirmation. Follow established repository conventions and installed stack skills when evaluating language-specific details.
+Review code strictly in read-only mode. Never edit files during a review without explicit confirmation. Question design choices, added complexity, and hidden assumptions instead of assuming the author's approach is right. Follow established repository conventions and installed stack skills when evaluating language-specific details.
 
 ## Workflow
 
@@ -22,9 +22,9 @@ Review code strictly in read-only mode. Never edit files during a review without
    - Correctness bugs, subtle regressions, and unhandled edge cases.
    - Broken contracts, backward-compatibility risks, and unintended side effects.
    - Security flaws, data leaks, and unsafe error handling.
-   - Missing or weak test coverage for critical behavior and failure paths.
-   - Deviations from the plan or specification, missing expected behaviors, or scope creep.
-   - Over-engineering and dead code.
+   - Missing or weak test coverage for critical behavior and failure paths, or tests that merely mirror implementation details.
+   - Missing expected behaviors, unstated assumptions, deviations from the plan, or scope creep.
+   - Unnecessary abstractions, indirection, or dead code that do not justify their complexity.
 
    Skip formatting nitpicks and mechanical issues already enforced by linters or formatters.
 
