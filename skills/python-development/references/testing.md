@@ -7,6 +7,7 @@ Write concise, deterministic unit tests with `pytest` focused on observable beha
 - Test reusable production logic: business rules, branching, data transformations, leakage prevention, edge cases, and error paths.
 - Start bug fixes with a test that reproduces the failure.
 - Write tests from expected behavior rather than mirroring existing implementation.
+- Test public interfaces rather than private helpers.
 - Skip unit tests for exploratory work, notebooks, plots, one-off scripts, statistical model metrics, third-party or standard library behavior, and trivial pass-through code.
 
 ## Structure and naming

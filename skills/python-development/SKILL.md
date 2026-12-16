@@ -1,19 +1,19 @@
 ---
 name: python-development
-description: Guides Python project structure, code style, docstrings, logging, TDD, and automated verification. Use when writing, refactoring, testing, or reviewing Python code.
+description: Guides Python project structure, code style, docstrings, logging, testing, and automated verification. Use when writing, refactoring, testing, or reviewing Python code.
 ---
 
 # Python Development
 
-Follow established repository conventions unless the user asks to refactor toward these defaults. Write code, docstrings, comments, and messages in English, targeting Python 3.15 unless `pyproject.toml` declares an older version.
+Follow established repository conventions unless the user asks to refactor toward these defaults. Write code, docstrings, comments, and messages in English, targeting the project's Python version (or Python 3.15 when none is declared).
 
 ## Workflow
 
 1. **Inspect project context**
 
-   Read `pyproject.toml` and neighboring modules to understand the project's setup, target Python version, and local conventions before editing.
+   Inspect project configuration (`pyproject.toml`, `setup.cfg`, `setup.py`, `.python-version`, or active environment) and neighboring modules to understand the setup, target Python version, and local conventions before editing.
 
-2. **Test and implement**
+2. **Implement and test**
 
    Follow the references relevant to the task:
 
@@ -23,7 +23,7 @@ Follow established repository conventions unless the user asks to refactor towar
    - Configuring logging or emitting logs: [references/logging.md](references/logging.md)
    - Writing or updating unit tests: [references/testing.md](references/testing.md)
 
-   When a change warrants unit tests, follow red-green-refactor TDD: write the failing test first and verify it fails before writing production code.
+   When a change warrants unit tests, start bug fixes with a failing test and cover affected behavior before refactoring untested code.
 
 3. **Verify**
 
@@ -33,4 +33,4 @@ Follow established repository conventions unless the user asks to refactor towar
    bash <skill-dir>/scripts/verify.sh <paths...>
    ```
 
-   Fix root causes and re-run until all available checks pass, avoiding inline suppressions unless justified. If `verify.sh` reports missing tools, inform the user and **wait for explicit confirmation** before installing packages or modifying `pyproject.toml`.
+   Fix root causes and re-run until all available checks pass, avoiding inline suppressions unless justified. If `verify.sh` reports missing tools, inform the user and **wait for explicit confirmation** before installing packages or modifying project configuration.

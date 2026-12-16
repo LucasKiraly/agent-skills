@@ -9,6 +9,7 @@
 ## Functions and control flow
 
 - Keep each function focused on a single responsibility.
+- Prefer plain functions over stateless or single-method classes.
 - Use guard clauses and early returns to keep nesting shallow.
 - Replace boolean flag parameters that switch unrelated behaviors with separate functions or an `Enum`.
 - Use keyword-only parameters (`*`) for optional settings and multiple arguments of the same type.
@@ -31,7 +32,7 @@ def apply_discount(order: Order, *, percent: float) -> Order:
 - Accept abstract collection types in parameters (`Sequence`, `Mapping`, `Iterable`).
 - Return concrete collection types (`list`, `dict`, `tuple`).
 - Model structured data with dataclasses, `TypedDict`, or Pydantic models instead of untyped dicts.
-- Define dependency boundaries with `Protocol`.
+- Define dependency boundaries with `Protocol` only when multiple implementations or an external boundary justify indirection.
 - Mark overridden methods with `@override`.
 - Avoid `Any` in favor of `object`, generics, or a `Protocol`.
 
@@ -76,6 +77,7 @@ def charge_order(order: Order, gateway: PaymentGateway) -> None:
 ## Module organization and state
 
 - Keep each module focused on a single responsibility.
+- Add abstractions, wrappers, or helpers only when current code needs them, not for hypothetical future use.
 - Separate pure domain logic from I/O (functional core, imperative shell).
 - Define `__all__` in packages and modules with internal helpers to make the public surface explicit.
 - Parse and validate configuration once at startup into an immutable typed object.
