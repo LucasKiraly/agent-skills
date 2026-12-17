@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Performs a critical, read-only code review of uncommitted changes, branch diffs, or pull requests. Use when reviewing code before committing, auditing a branch before merging, or reviewing a pull request.
+description: Performs a critical, read-only code review of uncommitted changes, staged changes, or branch diffs. Use when reviewing code before committing or auditing a branch before merging.
 ---
 
 # Code Review
