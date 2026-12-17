@@ -1,13 +1,13 @@
 # Technical Plan
 
-Write a single self-contained plan saved to `plan-<slug>.md` for user validation and hand-off to a smaller execution agent. Use plain, natural language describing deliverables and behavior without embedded code or tool-specific commands.
+Write a single self-contained plan saved to `plan-<slug>.md` for user validation and hand-off to a smaller execution agent. Cover only agreed requirements in plain natural language, omitting embedded code, tool commands, and verification details owned by stack skills.
 
 ## Structure
 
 - **Goal**: One or two sentences stating what will be built or changed and why.
 - **Approach**: Chosen technical strategy and key modeling decisions.
 - **Expected behavior**: Observable outcomes, edge cases, and invariants that prove completion.
-- **Tasks**: Ordered `- [ ]` checklist of small, independently reviewable deliverables. Name affected files when modifying an existing codebase.
+- **Tasks**: Ordered checklist of single-responsibility deliverables rather than bundled modules or algorithms. Name affected files when modifying an existing codebase.
 
 Write tasks as imperative deliverables and expected behaviors as observable outcomes. Use direct, plain sentences without redundant bold prefixes.
 
